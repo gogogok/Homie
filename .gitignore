@@ -1,0 +1,12 @@
+.DS_Store
+ios/DerivedData/
+ios/*.xcworkspace/xcuserdata/
+ios/*.xcodeproj/xcuserdata/
+backend/target/
+*.iml
+.idea/
+
+.env
+.env.prod
+
+**/xcuserdata/

@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: homie-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: homie
+      POSTGRES_USER: homie
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - homie_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U homie -d homie"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  homie_postgres_data:
+

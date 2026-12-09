@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: homie-api
+  datasource:
+    url: jdbc:h2:mem:homie;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+
